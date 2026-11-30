@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anshumanblogs.github.io/sitemap-index.xml

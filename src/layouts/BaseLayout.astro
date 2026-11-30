@@ -50,23 +50,21 @@ const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4X0M6RM0F6"></script>
-    <script>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-4X0M6RM0F6', {
-        page_title: document.title,
-        page_location: window.location.href
-      });
+      gtag('config', 'G-4X0M6RM0F6');
     </script>
 
-    <!-- Google AdSense -->
+    <!-- Google AdSense — verification stays active during review.
+         Ad units render only when ADSENSE_APPROVED = true in AdSlot.astro -->
+    <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
     <script
       async
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
       crossorigin="anonymous"
     ></script>
-    <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
   </head>
   <body>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-surface focus:text-text focus:px-3 focus:py-2 focus:rounded-md focus:z-[100]">
@@ -74,12 +72,10 @@ const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
     </a>
     <slot />
 
-    <!-- Mermaid Renderer (using a reliable CDN) -->
+    <!-- Mermaid Renderer -->
     <script src="https://unpkg.com/mermaid@10.9.0/dist/mermaid.min.js"></script>
     <script>
-      // Wait for the library to load
       document.addEventListener('DOMContentLoaded', function() {
-        // Mermaid sometimes takes a moment to become global
         function renderMermaid() {
           if (typeof window.mermaid !== 'undefined') {
             window.mermaid.initialize({
@@ -118,7 +114,6 @@ const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
               }
             });
           } else {
-            // Retry after a short delay if library not yet available
             setTimeout(renderMermaid, 500);
           }
         }

@@ -5,18 +5,25 @@ interface Props {
 }
 
 const { slotId, format = 'autorelaxed' } = Astro.props;
+
+// 🔴 Toggle true ONLY after AdSense approval.
+// The AdSense verification script in BaseLayout.astro stays active
+// during review — this only controls whether ad units render.
+const ADSENSE_APPROVED = false;
 ---
 
-<div class="my-10" aria-label="Advertisement">
-  <ins
-    class="adsbygoogle"
-    style="display:block"
-    data-ad-client="ca-pub-2633513915753897"
-    data-ad-slot={slotId}
-    data-ad-format={format}
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
+{ADSENSE_APPROVED && (
+  <div class="my-10" aria-label="Advertisement">
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-2633513915753897"
+      data-ad-slot={slotId}
+      data-ad-format={format}
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+)}

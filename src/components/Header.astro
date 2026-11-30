@@ -6,6 +6,7 @@ const navItems = [
   { label: 'Research', href: '/writing?category=Research' },
   { label: 'Projects', href: '/writing?category=Projects' },
   { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
   { label: 'Search', href: '/search' }
 ];
 
@@ -28,7 +29,7 @@ const currentPath = Astro.url.pathname;
       </div>
     </a>
 
-    <nav class="hidden sm:flex items-center gap-6" aria-label="Primary">
+    <nav class="hidden md:flex items-center gap-6" aria-label="Primary">
       {navItems.map((item) => (
         <a
           href={item.href}
@@ -42,7 +43,7 @@ const currentPath = Astro.url.pathname;
 
     <button
       id="mobile-menu-button"
-      class="sm:hidden inline-flex items-center justify-center rounded-md border border-border p-2 text-muted hover:text-text"
+      class="md:hidden inline-flex items-center justify-center rounded-md border border-border p-2 text-muted hover:text-text"
       aria-expanded="false"
       aria-controls="mobile-menu-panel"
       aria-label="Open menu"

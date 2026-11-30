@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const lastUpdated = 'November 30, 2026';
+---
+
+<BaseLayout
+  title="Disclaimer"
+  description="Disclaimer for AnshumanHQ Journal — nature of content and limitations."
+>
+  <Header />
+
+  <main id="main-content" class="mx-auto max-w-2xl px-6 py-16 prose prose-invert max-w-none">
+    <h1 class="text-3xl font-serif font-semibold">Disclaimer</h1>
+    <p class="text-sm text-muted">Last updated: {lastUpdated}</p>
+
+    <h2>1. General Information Only</h2>
+    <p>
+      All content on AnshumanHQ Journal is published for general informational and educational
+      purposes only. It reflects my personal learning, experiments, and opinions — not professional
+      advice of any kind.
+    </p>
+
+    <h2>2. Not Professional Advice</h2>
+    <p>
+      Nothing on this Site constitutes professional advice (legal, financial, medical, engineering,
+      or otherwise). If you need advice for a specific situation, consult a qualified professional.
+      Any decisions you make based on content here are your own responsibility.
+    </p>
+
+    <h2>3. Technical Content and Code</h2>
+    <p>
+      Technical articles, code samples, and tutorials are written in good faith and tested as much
+      as possible, but software evolves quickly. Code that works today may break tomorrow. Always
+      review and test any code before using it in a real project, and never run untrusted code.
+    </p>
+
+    <h2>4. Accuracy and Completeness</h2>
+    <p>
+      I aim for accuracy, but I am human. Articles may contain errors, outdated information, or
+      gaps. If you find a mistake, please <a href="/contact">let me know</a> and I'll correct it.
+    </p>
+
+    <h2>5. External Links</h2>
+    <p>
+      Links to external sites are provided for convenience and reference. I do not endorse and am
+      not responsible for the content of those sites.
+    </p>
+
+    <h2>6. Affiliate and Advertising Disclosure</h2>
+    <p>
+      This Site displays advertisements through Google AdSense. I do not currently use affiliate
+      links. If that changes, a clear disclosure will be added to affected articles.
+    </p>
+
+    <h2>7. Views Are My Own</h2>
+    <p>
+      Opinions expressed on this Site are my own and do not necessarily reflect those of any current
+      or past employer, client, or organization I am affiliated with.
+    </p>
+
+    <h2>8. Contact</h2>
+    <p>
+      Questions about this disclaimer? Reach out via our <a href="/contact">Contact page</a>.
+    </p>
+  </main>
+
+  <Footer />
+</BaseLayout>

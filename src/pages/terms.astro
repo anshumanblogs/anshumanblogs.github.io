@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const lastUpdated = 'November 30, 2026';
+---
+
+<BaseLayout
+  title="Terms of Service"
+  description="Terms of Service for AnshumanHQ Journal — rules for using this site."
+>
+  <Header />
+
+  <main id="main-content" class="mx-auto max-w-2xl px-6 py-16 prose prose-invert max-w-none">
+    <h1 class="text-3xl font-serif font-semibold">Terms of Service</h1>
+    <p class="text-sm text-muted">Last updated: {lastUpdated}</p>
+
+    <p>
+      These Terms of Service ("Terms") govern your use of
+      <a href="https://anshumanblogs.github.io">https://anshumanblogs.github.io</a> ("the Site").
+      By accessing or using the Site, you agree to be bound by these Terms.
+    </p>
+
+    <h2>1. Content Ownership</h2>
+    <p>
+      All articles, code samples, diagrams, and other content on the Site are the intellectual
+      property of Anshuman Singh unless otherwise noted. You may read, share links to, and quote
+      short excerpts from the content for personal, non-commercial purposes with proper attribution.
+      Republishing full articles without written permission is not allowed.
+    </p>
+
+    <h2>2. Acceptable Use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>Use the Site in any way that violates applicable laws or regulations.</li>
+      <li>Attempt to gain unauthorized access to the Site or its underlying infrastructure.</li>
+      <li>Scrape, crawl, or systematically download content in a way that degrades performance.</li>
+      <li>Use the Site to distribute malware, spam, or other harmful material.</li>
+    </ul>
+
+    <h2>3. No Warranty</h2>
+    <p>
+      The content on this Site is provided "as is" and for informational purposes only. While I
+      try to keep technical articles accurate, I make no guarantees about correctness, completeness,
+      or fitness for a particular purpose. Code samples are illustrative — test them before using
+      them in production.
+    </p>
+
+    <h2>4. Limitation of Liability</h2>
+    <p>
+      To the fullest extent permitted by law, Anshuman Singh is not liable for any direct,
+      indirect, incidental, or consequential damages arising from your use of the Site or reliance
+      on its content.
+    </p>
+
+    <h2>5. External Links</h2>
+    <p>
+      The Site may contain links to third-party websites. I do not control, endorse, or assume
+      responsibility for the content, privacy policies, or practices of those sites.
+    </p>
+
+    <h2>6. Advertisements</h2>
+    <p>
+      The Site displays advertisements through Google AdSense. Ad content is selected by Google
+      and its partners and does not represent my views or endorsements.
+    </p>
+
+    <h2>7. Changes to These Terms</h2>
+    <p>
+      I may update these Terms from time to time. Continued use of the Site after changes are
+      posted constitutes acceptance of the revised Terms.
+    </p>
+
+    <h2>8. Governing Law</h2>
+    <p>
+      These Terms are governed by the laws of India, without regard to conflict-of-law principles.
+    </p>
+
+    <h2>9. Contact</h2>
+    <p>
+      Questions about these Terms? Reach out via our <a href="/contact">Contact page</a>.
+    </p>
+  </main>
+
+  <Footer />
+</BaseLayout>

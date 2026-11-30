@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Anshuman Singh — for questions, feedback, collaborations, or corrections."
+>
+  <Header />
+
+  <main id="main-content" class="mx-auto max-w-2xl px-6 py-16">
+    <h1 class="text-3xl font-serif font-semibold">Contact</h1>
+    <p class="mt-4 text-muted">
+      Have a question, a correction, a collaboration idea, or just want to say hello?
+      I read every message.
+    </p>
+
+    <div class="mt-10 space-y-6">
+      <div class="border border-border rounded-md p-6">
+        <p class="text-xs uppercase tracking-widest text-muted mb-2">Email</p>
+        <a href="mailto:contact@anshumanblogs.com" class="text-accent hover:underline text-lg">
+          contact@anshumanblogs.com
+        </a>
+        <p class="text-sm text-muted mt-2">
+          Best for detailed questions, corrections, or collaboration proposals.
+          I usually reply within 2–3 business days.
+        </p>
+      </div>
+
+      <div class="border border-border rounded-md p-6">
+        <p class="text-xs uppercase tracking-widest text-muted mb-2">GitHub</p>
+        <a href="https://github.com/anshumanhq" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline text-lg">
+          github.com/anshumanhq
+        </a>
+        <p class="text-sm text-muted mt-2">
+          For code-related questions, issues, or pull requests on any of my projects.
+        </p>
+      </div>
+
+      <div class="border border-border rounded-md p-6">
+        <p class="text-xs uppercase tracking-widest text-muted mb-2">LinkedIn</p>
+        <a href="https://www.linkedin.com/in/anshuman-singh-662183303" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline text-lg">
+          linkedin.com/in/anshuman-singh-662183303
+        </a>
+        <p class="text-sm text-muted mt-2">
+          For professional inquiries and networking.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 prose prose-invert max-w-none">
+      <h2>Before You Email</h2>
+      <ul>
+        <li>If you spot a technical error in an article, please include the article title and the specific claim. I take corrections seriously and will update the post.</li>
+        <li>For AdSense-related questions, please reach out to Google directly — I do not control which ads appear.</li>
+        <li>I do not accept guest posts, paid links, or sponsored content at this time.</li>
+      </ul>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

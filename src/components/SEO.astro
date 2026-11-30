@@ -24,9 +24,10 @@ const {
 } = Astro.props;
 
 const siteName = 'AnshumanHQ Journal';
+const siteUrl = 'https://anshumanblogs.github.io';
 const fullTitle = title === siteName ? title : `${title} — ${siteName}`;
 const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site).toString();
-const ogImage = new URL(image ?? '/favicon.svg', Astro.site).toString();
+const ogImage = new URL(image ?? '/og-default.png', Astro.site).toString();
 const keywords = [
   'Anshuman Singh',
   'software engineering blog',
@@ -41,6 +42,18 @@ const keywords = [
   .filter(Boolean)
   .join(', ');
 
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Anshuman Singh',
+  url: siteUrl,
+  jobTitle: 'Software Developer and Independent Researcher',
+  sameAs: [
+    'https://github.com/anshumanhq',
+    'https://www.linkedin.com/in/anshuman-singh-662183303'
+  ]
+};
+
 const jsonLd =
   type === 'article'
     ? {
@@ -49,7 +62,7 @@ const jsonLd =
         headline: title,
         description,
         image: ogImage,
-        author: { '@type': 'Person', name: 'Anshuman Singh', url: 'https://anshumanhq.github.io' },
+        author: { '@type': 'Person', name: 'Anshuman Singh', url: siteUrl },
         publisher: { '@type': 'Person', name: 'Anshuman Singh' },
         datePublished: publishedTime?.toISOString(),
         dateModified: (modifiedTime ?? publishedTime)?.toISOString(),
@@ -59,7 +72,7 @@ const jsonLd =
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: siteName,
-        url: 'https://anshumanhq.github.io',
+        url: siteUrl,
         description,
         author: { '@type': 'Person', name: 'Anshuman Singh' }
       };
@@ -100,3 +113,4 @@ const jsonLd =
 <meta name="twitter:image" content={ogImage} />
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<script type="application/ld+json" set:html={JSON.stringify(personLd)} />
