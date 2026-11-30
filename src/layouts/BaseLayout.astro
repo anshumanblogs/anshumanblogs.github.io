@@ -30,10 +30,32 @@ const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Theme init — MUST be first to prevent flash -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored || 'dark'; // default dark
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.setAttribute('data-theme', 'dark');
+          } else {
+            root.classList.remove('dark');
+            root.setAttribute('data-theme', 'light');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
     <SEO
       title={title}
       description={description}
@@ -57,8 +79,7 @@ const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
       gtag('config', 'G-4X0M6RM0F6');
     </script>
 
-    <!-- Google AdSense — verification stays active during review.
-         Ad units render only when ADSENSE_APPROVED = true in AdSlot.astro -->
+    <!-- Google AdSense -->
     <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
     <script
       async
@@ -78,9 +99,10 @@ const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
       document.addEventListener('DOMContentLoaded', function() {
         function renderMermaid() {
           if (typeof window.mermaid !== 'undefined') {
+            const isDark = document.documentElement.classList.contains('dark');
             window.mermaid.initialize({
-              theme: 'dark',
-              themeVariables: {
+              theme: isDark ? 'dark' : 'default',
+              themeVariables: isDark ? {
                 background: '#0a0a0b',
                 primaryColor: '#6e8bff',
                 primaryTextColor: '#e8e8ea',
@@ -89,7 +111,7 @@ const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
                 secondaryColor: '#1c2333',
                 tertiaryColor: '#131316',
                 fontFamily: 'Inter, sans-serif',
-              },
+              } : {},
               flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
               sequence: { diagramMarginX: 50, diagramMarginY: 10, boxTextMargin: 5, noteMargin: 10, messageMargin: 35, mirrorActors: true },
               gantt: { useMaxWidth: true },
@@ -108,9 +130,6 @@ const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
                 pre.innerHTML = svg;
               } catch (error) {
                 console.warn('Mermaid rendering failed:', error);
-                pre.innerHTML = `<div style="color: #ff6b6b; padding: 1rem; border: 1px solid #ff6b6b; border-radius: 8px;">
-                  <strong>Mermaid diagram failed to render:</strong> ${error.message}
-                </div>`;
               }
             });
           } else {

@@ -41,23 +41,81 @@ const currentPath = Astro.url.pathname;
       ))}
     </nav>
 
-    <button
-      id="mobile-menu-button"
-      class="md:hidden inline-flex items-center justify-center rounded-md border border-border p-2 text-muted hover:text-text"
-      aria-expanded="false"
-      aria-controls="mobile-menu-panel"
-      aria-label="Open menu"
-    >
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-      </svg>
-    </button>
+    <div class="flex items-center gap-2">
+      <!-- ☀️/🌙 Theme toggle -->
+      <button
+        id="theme-toggle"
+        type="button"
+        class="inline-flex items-center justify-center rounded-md border border-border p-2 text-muted hover:text-text hover:border-accent/50 transition-colors"
+        aria-label="Switch to light mode"
+        title="Switch to light mode"
+      >
+        <!-- Sun (dark mode icon — click for light) -->
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <!-- Moon (light mode icon — click for dark) -->
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="hidden">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <!-- Mobile menu button -->
+      <button
+        id="mobile-menu-button"
+        class="md:hidden inline-flex items-center justify-center rounded-md border border-border p-2 text-muted hover:text-text"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+        aria-label="Open menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
   </div>
 
   <MobileMenu navItems={navItems} />
 </header>
 
 <script>
+  // ---- Theme toggle ----
+  const themeToggle = document.getElementById('theme-toggle');
+  const sunIcon = document.getElementById('theme-icon-sun');
+  const moonIcon = document.getElementById('theme-icon-moon');
+
+  function updateThemeUI() {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+      sunIcon?.classList.remove('hidden');
+      moonIcon?.classList.add('hidden');
+    } else {
+      sunIcon?.classList.add('hidden');
+      moonIcon?.classList.remove('hidden');
+    }
+    themeToggle?.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeToggle?.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  themeToggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    const newTheme = isDark ? 'light' : 'dark';
+    const root = document.documentElement;
+    if (newTheme === 'dark') {
+      root.classList.add('dark');
+      root.setAttribute('data-theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      root.setAttribute('data-theme', 'light');
+    }
+    try { localStorage.setItem('theme', newTheme); } catch (e) {}
+    updateThemeUI();
+  });
+
+  updateThemeUI();
+
+  // ---- Mobile menu ----
   const button = document.getElementById('mobile-menu-button');
   const panel = document.getElementById('mobile-menu-panel');
 
