@@ -17,12 +17,7 @@ export default defineConfig({
       rehypePlugins: [rehypeKatex],
     }),
     tailwind({ applyBaseStyles: false }),
-    sitemap({
-      filter: (page) =>
-        !page.includes('/404') &&
-        !page.includes('/search') &&
-        !page.includes('/rss.xml')
-    }),
+    sitemap(),
   ],
   markdown: {
     remarkPlugins: [remarkMath, remarkGfm],
