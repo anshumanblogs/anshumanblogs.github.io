@@ -5,7 +5,32 @@
 @tailwind utilities;
 
 @layer base {
+  /* ☀️ Light theme (default) */
+  :root {
+    --color-bg: 255 255 255;          /* #ffffff */
+    --color-surface: 248 248 250;     /* #f8f8fa */
+    --color-border: 229 229 234;      /* #e5e5ea */
+    --color-text: 10 10 11;           /* #0a0a0b */
+    --color-muted: 100 100 110;       /* #64646e */
+    --color-accent: 79 100 240;       /* #4f64f0 */
+  }
+
+  /* 🌙 Dark theme */
+  html.dark,
+  [data-theme="dark"] {
+    --color-bg: 10 10 11;             /* #0a0a0b */
+    --color-surface: 19 19 22;        /* #131316 */
+    --color-border: 35 35 39;         /* #232327 */
+    --color-text: 232 232 234;        /* #e8e8ea */
+    --color-muted: 154 154 162;       /* #9a9aa2 */
+    --color-accent: 110 139 255;      /* #6e8bff */
+  }
+
   html {
+    color-scheme: light;
+  }
+
+  html.dark {
     color-scheme: dark;
   }
 
@@ -52,6 +77,45 @@
   }
 }
 
+/* ─────────────────────────────────────────────────────────
+   Prose overrides — MUST be outside @layer to override
+   the typography plugin's defaults. Driven by CSS variables
+   so both .prose and .prose-invert respond to theme changes.
+   ───────────────────────────────────────────────────────── */
+.prose,
+.prose-invert {
+  --tw-prose-body: rgb(var(--color-text));
+  --tw-prose-headings: rgb(var(--color-text));
+  --tw-prose-lead: rgb(var(--color-muted));
+  --tw-prose-links: rgb(var(--color-accent));
+  --tw-prose-bold: rgb(var(--color-text));
+  --tw-prose-counters: rgb(var(--color-muted));
+  --tw-prose-bullets: rgb(var(--color-muted));
+  --tw-prose-hr: rgb(var(--color-border));
+  --tw-prose-quotes: rgb(var(--color-text));
+  --tw-prose-quote-borders: rgb(var(--color-accent));
+  --tw-prose-captions: rgb(var(--color-muted));
+  --tw-prose-code: rgb(var(--color-accent));
+  --tw-prose-pre-code: rgb(var(--color-text));
+  --tw-prose-pre-bg: rgb(var(--color-surface));
+  --tw-prose-th-borders: rgb(var(--color-border));
+  --tw-prose-td-borders: rgb(var(--color-border));
+  max-width: 68ch;
+}
+
+.prose :where(a),
+.prose-invert :where(a) {
+  text-underline-offset: 3px;
+}
+
+.prose :where(code)::before,
+.prose :where(code)::after,
+.prose-invert :where(code)::before,
+.prose-invert :where(code)::after {
+  content: '';
+}
+
+/* Reading progress bar */
 #reading-progress {
   transform-origin: left;
   transform: scaleX(0);
