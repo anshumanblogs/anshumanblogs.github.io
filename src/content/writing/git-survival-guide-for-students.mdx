@@ -1,0 +1,237 @@
+---
+category: Engineering
+coverImage: /images/posts/git-survival-cover.jpg
+coverImageAlt: Terminal window showing Git branch graph, merge conflict resolution, and commit history
+description: A practical Git and GitHub survival guide for students — how to fix merge conflicts, escape a detached HEAD, undo bad commits, and scrub leaked .env secrets.
+draft: false
+featured: true
+pubDate: '2026-12-08'
+readingTime: 10 min read
+tags:
+  - git
+  - github
+  - debugging
+  - workflow
+  - beginners
+title: 'Git & GitHub Survival Guide: Fixing Merge Conflicts, Detached HEAD, and .env Leaks'
+type: Explainer
+---
+
+# Git & GitHub Survival Guide: Fixing Merge Conflicts, Detached HEAD, and .env Leaks
+
+Every student learns the same three Git commands on day one: `git add .`, `git commit -m "fix"`, and `git push`.
+
+That works fine until the night before a hackathon submission or lab evaluation. Suddenly, `git push` gets rejected, your terminal says `You are in 'detached HEAD' state`, or worse — you just pushed your `.env` file with live API keys to a public GitHub repository.
+
+Most tutorials teach Git as a dry list of commands. This guide is a **field manual for the exact disasters students actually hit**, why they happen under the hood, and the cleanest way out without deleting your folder and re-cloning from scratch.
+
+---
+
+## 1. How Git Actually Thinks (In 60 Seconds)
+
+Before fixing broken states, you only need one mental model. Git tracks your work across three zones and moves pointers (branches) between commits:
+
+```mermaid
+flowchart LR
+    WD["Working Directory\n(Your actual files)"] -->|"git add"| SA["Staging Area\n(Next commit snapshot)"]
+    SA -->|"git commit"| LR["Local Repository\n(.git history)"]
+    LR -->|"git push"| RR["Remote Repository\n(GitHub)"]
+```
+
+* **A branch (`main`, `dev`)** is not a folder. It is just a lightweight sticky note pointing to one specific commit hash.
+* **`HEAD`** is a pointer showing *where you are standing right now*. Normally, `HEAD` points to a branch name, and that branch points to your latest commit.
+
+Almost every "scary" Git error happens when `HEAD` points to the wrong place, or two sticky notes diverge.
+
+---
+
+## 2. Disaster #1: Merge Conflicts (Especially During Hackathons)
+
+### Why It Happens
+
+You and your teammate both edited line 42 of `app.py` on different branches (or one of you pushed to `main` before the other pulled). Git refuses to guess whose code wins, so it pauses the merge and marks the file.
+
+### What It Looks Like
+
+```python
+<<<<<<< HEAD
+API_URL = "http://localhost:8000/api/v1"
+=======
+API_URL = "https://prod-api.onrender.com/api/v1"
+>>>>>>> feature-deploy
+```
+
+* Everything between `<<<<<<< HEAD` and `=======` is **your current branch's code**.
+* Everything between `=======` and `>>>>>>> feature-deploy` is the **incoming branch's code**.
+
+### The Clean Fix (Step-by-Step)
+
+1. **Do not panic and do not commit the markers.** Open the file in VS Code or your editor.
+2. Delete the `<<<<<<<`, `=======`, and `>>>>>>>` lines, keeping whichever code logic you actually want (or combining both).
+3. Tell Git the conflict is resolved and finish the merge:
+
+```bash
+git status                  # Check which files still have conflicts
+git add app.py              # Mark the file as resolved
+git commit -m "Resolve API_URL merge conflict"
+```
+
+> **Abort Escape Hatch:** If a merge goes completely sideways and you want to go back to how things were 2 minutes ago, run:
+>
+> ```bash
+> git merge --abort
+> ```
+
+---
+
+## 3. Disaster #2: "You Are in 'detached HEAD' State"
+
+### Why It Happens
+
+You ran `git checkout <commit-hash>` or checked out a remote tag/branch directly instead of a local branch. Now `HEAD` is pointing directly at an old commit instead of a branch sticky note.
+
+If you make new commits here and switch back to `main`, **those commits become orphaned** and will eventually disappear.
+
+### The Clean Fix
+
+If you **haven't made any new commits** and just want to return to safety:
+
+```bash
+git switch main
+```
+
+If you **already made commits** while in detached HEAD and want to save them:
+
+```bash
+# Create a new branch right where you are standing and switch to it
+git switch -c fix-detached-work
+
+# Now merge your rescued work back into main
+git switch main
+git merge fix-detached-work
+```
+
+Your commits are now safely attached to a branch and won't be lost.
+
+---
+
+## 4. Disaster #3: Pushing `.env` or API Keys to GitHub
+
+### Why It Happens
+
+You created `.env` locally, forgot to add `.env` to `.gitignore` *before* running `git add .`, and pushed it to a public repo.
+
+**Important warning:** Simply deleting `.env` in a new commit and pushing again **does not remove the secret**. Anyone can click "History" on GitHub and read the previous commit.
+
+### The Clean Fix
+
+1. **First, rotate/revoke the leaked API key immediately.** Treat any key pushed to GitHub as compromised, because automated bots scrape public commits within seconds.
+2. **Add `.env` to `.gitignore`** so it never happens again:
+
+```bash
+echo ".env" >> .gitignore
+```
+
+3. **Remove `.env` from Git's tracking index** (without deleting the file from your laptop):
+
+```bash
+git rm --cached .env
+git add .gitignore
+git commit -m "Stop tracking .env and update .gitignore"
+git push
+```
+
+4. **If the repo was public and you need the file scrubbed from past commits**, use `git filter-repo` (or rewrite the last commit if it was just pushed):
+
+```bash
+# If it was ONLY in your very last commit:
+git rm --cached .env
+git commit --amend -m "Remove .env from commit"
+git push --force-with-lease
+```
+
+*(Note: As covered in [How I Built a Production-Ready Flask Application](https://www.google.com/search?q=/writing/production-ready-flask-app), keeping secrets strictly out of version control is rule zero before deploying any backend.)*
+
+---
+
+## 5. Disaster #4: "I Committed to `main` by Mistake" or Bad Last Commit
+
+### Case A: You Forgot a File or Made a Typo in the Last Commit Message
+
+If you haven't pushed yet, amend the last commit instead of creating a messy `"fix typo"` commit:
+
+```bash
+git add forgotten_file.py
+git commit --amend -m "Add user authentication route"
+```
+
+### Case B: You Committed on `main` Instead of a Feature Branch
+
+Move those local commits onto a new branch and reset `main` back to match GitHub:
+
+```bash
+# 1. Create a new branch holding your current commits
+git branch feature/new-ui
+
+# 2. Move main back to match origin/main (keeps your files intact)
+git reset --hard origin/main
+
+# 3. Switch to your new branch where the commits live
+git switch feature/new-ui
+```
+
+### Case C: You Already Pushed a Broken Commit to `main`
+
+Never use `git reset --hard` + force push on a shared branch. Use `git revert`, which creates a **new, safe commit** that cleanly undoes the broken one:
+
+```bash
+git log --oneline -n 5      # Find the bad commit hash (e.g., a1b2c3d)
+git revert a1b2c3d          # Creates a reverse commit
+git push
+```
+
+---
+
+## 6. Disaster #5: The Ultimate Undo Button (`git reflog`)
+
+Thought you permanently deleted your work with `git reset --hard`? You probably didn't.
+
+Git keeps a local diary of every single movement `HEAD` has made over the last 30+ days, called the **reflog**.
+
+```bash
+git reflog
+```
+
+You will see output like this:
+
+```plaintext
+e4f19a2 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~3
+9c81b04 HEAD@{1}: commit: Working RAG pipeline before reset
+3a10d88 HEAD@{2}: commit: Add chunking helper
+```
+
+To jump right back to the moment before the disaster:
+
+```bash
+git reset --hard 9c81b04
+```
+
+`git reflog` has saved more student projects than any other command in software engineering.
+
+---
+
+## 7. Quick Cheat Sheet Before Every `git push`
+
+Run these three habits before pushing code in any team project or solo build:
+
+1. **Check what is actually staged:** Run `git status` and `git diff --staged` before committing so `.env`, `node_modules/`, or `__pycache__/` never sneak in.
+2. **Pull with rebase on shared branches:** Use `git pull --rebase origin main` to place your local commits neatly on top of teammates' changes instead of creating tangled merge commits.
+3. **Use `--force-with-lease` instead of `--force`:** If you ever rewrite history on your own branch, `--force-with-lease` prevents overwriting someone else's newly pushed commits.
+
+---
+
+## Key Takeaways
+
+* **Branches are just pointers**, and `HEAD` is where you are standing — `git switch -c <branch>` rescues you from detached HEAD immediately.
+* **Never delete `.env` in a normal commit and assume it is hidden** — remove it from tracking (`git rm --cached .env`), add it to `.gitignore`, and always rotate exposed keys.
+* **Use `git revert` on shared branches** and keep `git reflog` in your back pocket whenever a hard reset goes wrong.
