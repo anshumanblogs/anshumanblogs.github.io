@@ -162,7 +162,7 @@ This hypothesis was soon confirmed by electron diffraction experiments.
 
 If you want to verify threshold wavelength and maximum kinetic energy for a metal surface, a short script can sanity-check your notes:
 
-'''python
+```python
 PLANCK_CONSTANT = 6.62607015e-34  # J*s
 SPEED_OF_LIGHT = 2.99792458e8     # m/s
 EV_TO_JOULES = 1.602176634e-19    # J/eV
@@ -177,7 +177,7 @@ def max_kinetic_energy_ev(wavelength_nm: float, work_function_ev: float) -> floa
 
 # Example: Zinc work function ~ 4.3 eV, UV light at 250 nm
 print(f"K_max: {max_kinetic_energy_ev(250, 4.3):.2f} eV")
-'''
+```
 
 ## Summary
 
