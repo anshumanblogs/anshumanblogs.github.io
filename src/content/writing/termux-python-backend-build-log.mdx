@@ -1,14 +1,14 @@
-\---\
-title: "Building and Deploying a Python Backend from an Android Phone with Termux"\
-description: "A practical build log of developing and running a Python backend entirely from Android using Termux, Flask, command-line tools, and a lightweight deployment workflow."\
-type: "Build Log"\
-category: "Engineering"\
-pubDate: "2026-12-22"\
-readingTime: "7 min read"\
-featured: false\
-draft: false\
-tags: ["termux", "python", "flask", "android", "deployment"]\
-coverImage: "[https://picsum.photos/seed/termux-python-backend-cover/1200/600](https://picsum.photos/seed/termux-python-backend-cover/1200/600?utm_source=chatgpt.com)"\
+---
+title: "Building and Deploying a Python Backend from an Android Phone with Termux"
+description: "A practical build log of developing and running a Python backend entirely from Android using Termux, Flask, command-line tools, and a lightweight deployment workflow."
+type: "Build Log"
+category: "Engineering"
+pubDate: "2026-12-22"
+readingTime: "7 min read"
+featured: false
+draft: false
+tags: ["termux", "python", "flask", "android", "deployment"]
+coverImage: "https://picsum.photos/seed/termux-python-backend-cover/1200/600"
 coverImageAlt: "A dark technical workspace representing Python backend development on an Android device"
 
 # **Building and Deploying a Python Backend from an Android Phone with Termux**
@@ -97,12 +97,12 @@ For a basic backend, I use the following structure:
 
 ```
 python-backend/
-│
-├── app.py
-├── requirements.txt
-├── .gitignore
-├── .env
-└── README.md
+â”‚
+â”œâ”€â”€ app.py
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ .env
+â””â”€â”€ README.md
 ```
 
 The initial application is intentionally small.
@@ -159,8 +159,8 @@ curl -i http://127.0.0.1:5000/health
 I can also test a POST endpoint by sending JSON:
 
 ```
-curl -X POST http://127.0.0.1:5000/api/data \
-  -H "Content-Type: application/json" \
+curl -X POST http://127.0.0.1:5000/api/data 
+  -H "Content-Type: application/json" 
   -d '{"name": "Anshuman", "role": "developer"}'
 ```
 
@@ -210,18 +210,18 @@ A possible structure is:
 
 ```
 python-backend/
-│
-├── app/
-│   ├── __init__.py
-│   ├── routes.py
-│   └── config.py
-│
-├── instance/
-├── tests/
-├── requirements.txt
-├── .env
-├── .gitignore
-└── run.py
+â”‚
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”œâ”€â”€ routes.py
+â”‚   â””â”€â”€ config.py
+â”‚
+â”œâ”€â”€ instance/
+â”œâ”€â”€ tests/
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ .env
+â”œâ”€â”€ .gitignore
+â””â”€â”€ run.py
 ```
 
 The application factory pattern is useful here.
