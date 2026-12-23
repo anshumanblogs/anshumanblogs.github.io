@@ -6,6 +6,7 @@ import FeaturedArticle from '../components/FeaturedArticle.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
+import SeriesSection from '../components/SeriesSection.astro';
 
 const published = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
@@ -71,6 +72,8 @@ const categories = [
         ))}
       </div>
     </section>
+	
+	<SeriesSection />
 
     <section class="pb-24 border-t border-border pt-10">
       <h2 class="text-sm uppercase tracking-widest text-muted mb-3">A Little About Me</h2>

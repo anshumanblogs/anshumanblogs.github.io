@@ -5,18 +5,22 @@ const writing = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    type: z.enum(['Article', 'Research Note', 'Build Log', 'Learning', 'Explainer']),
-    category: z.enum(['Engineering', 'AI & ML', 'Research', 'Projects', 'Learning']),
+    type: z.string().optional(),
+    category: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    readingTime: z.string(),
+    readingTime: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
-    tags: z.array(z.string()).optional().default([]),
-    coverImage: z.string(),                  // required
+    tags: z.array(z.string()).default([]),
+    coverImage: z.string().optional(),
     coverImageAlt: z.string().optional(),
-    canonicalUrl: z.string().url().optional()
-  })
+
+    // Series linkage fields (optional)
+    series: z.string().optional(),
+    seriesSlug: z.string().optional(),
+    seriesOrder: z.number().int().positive().optional(),
+  }),
 });
 
 export const collections = { writing };

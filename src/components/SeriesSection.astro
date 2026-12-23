@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('writing', ({ data }) => !data.draft && Boolean(data.seriesSlug));
+
+interface SeriesItem {
+  title: string;
+  slug: string;
+  count: number;
+  cover?: string;
+  coverAlt?: string;
+  category: string;
+}
+
+const seriesMap = new Map<string, SeriesItem>();
+
+for (const post of posts.sort((a, b) => (a.data.seriesOrder ?? 999) - (b.data.seriesOrder ?? 999))) {
+  const slug = post.data.seriesSlug!;
+  const existing = seriesMap.get(slug);
+  if (existing) {
+    existing.count += 1;
+    if (!existing.cover && post.data.coverImage) {
+      existing.cover = post.data.coverImage;
+      existing.coverAlt = post.data.coverImageAlt;
+    }
+  } else {
+    seriesMap.set(slug, {
+      title: post.data.series || slug,
+      slug,
+      count: 1,
+      cover: post.data.coverImage,
+      coverAlt: post.data.coverImageAlt,
+      category: post.data.category,
+    });
+  }
+}
+
+const allSeries = Array.from(seriesMap.values());
+---
+
+{allSeries.length > 0 && (
+  <section class="pb-12">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-sm uppercase tracking-widest text-muted">Series</h2>
+      <a href="/series" class="text-xs font-mono text-accent hover:underline">
+        View all &rarr;
+      </a>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      {allSeries.map((s) => (
+        <a
+          href={`/series/${s.slug}`}
+          class="group block border border-border rounded-lg overflow-hidden hover:border-accent/50 transition-colors bg-surface/40"
+        >
+          {s.cover && (
+            <img
+              src={s.cover}
+              alt={s.coverAlt || s.title}
+              loading="lazy"
+              class="w-full h-36 object-cover bg-surface group-hover:scale-[1.02] transition-transform duration-300"
+            />
+          )}
+          <div class="p-5">
+            <span class="category-label">Series · {s.category} · {s.count} Parts</span>
+            <h3 class="mt-2 text-lg font-medium group-hover:text-accent transition-colors">
+              {s.title}
+            </h3>
+            <p class="mt-2 text-xs text-muted font-mono">
+              Open sequential reader &rarr;
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

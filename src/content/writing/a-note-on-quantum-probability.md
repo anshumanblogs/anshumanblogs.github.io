@@ -16,6 +16,9 @@ tags:
 - linear algebra
 title: 'From Amplitudes to Outcomes: A Deep Dive into Quantum Probability'
 type: Research Note
+series: "Beginning of Quantum Mechanics"
+seriesSlug: "beginning-of-quantum-mechanics"
+seriesOrder: 1
 ---
 
 # From Amplitudes to Outcomes: A Deep Dive into Quantum Probability
