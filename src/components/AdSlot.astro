@@ -1,29 +1,36 @@
 ---
-interface Props {
-  slotId: string;
-  format?: 'auto' | 'autorelaxed' | 'rectangle';
+export interface Props {
+  slotId?: string;
+  format?: 'auto' | 'autorelaxed' | 'fluid';
+  label?: string;
+  class?: string;
 }
 
-const { slotId, format = 'autorelaxed' } = Astro.props;
+const {
+  slotId = '6469888548',
+  format = 'auto',
+  label = 'Advertisement',
+  class: className = '',
+} = Astro.props;
 
-// 🔴 Toggle true ONLY after AdSense approval.
-// The AdSense verification script in BaseLayout.astro stays active
-// during review — this only controls whether ad units render.
-const ADSENSE_APPROVED = true;
+const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
+const isMultiplex = format === 'autorelaxed' || slotId === '2339071842';
 ---
 
-{ADSENSE_APPROVED && (
-  <div class="my-10" aria-label="Advertisement">
-    <ins
-      class="adsbygoogle"
-      style="display:block"
-      data-ad-client="ca-pub-2633513915753897"
-      data-ad-slot={slotId}
-      data-ad-format={format}
-      data-full-width-responsive="true"
-    ></ins>
-    <script is:inline>
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
-)}
+<div
+  class={`ad-slot-wrapper my-8 rounded-lg border border-border bg-surface/40 p-4 text-center ${className}`}
+  aria-label={label}
+>
+  <p class="mb-2 text-[11px] uppercase tracking-widest text-muted">{label}</p>
+  <ins
+    class="adsbygoogle"
+    style="display:block"
+    data-ad-client={ADSENSE_CLIENT_ID}
+    data-ad-slot={slotId}
+    data-ad-format={isMultiplex ? 'autorelaxed' : format}
+    data-full-width-responsive="true"
+  ></ins>
+  <script is:inline>
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</div>

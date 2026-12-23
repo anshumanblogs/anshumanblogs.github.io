@@ -149,5 +149,72 @@ const ADSENSE_CLIENT_ID = 'ca-pub-2633513915753897';
         renderMermaid();
       });
     </script>
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+    const AD_CLIENT = 'ca-pub-2633513915753897';
+    const DISPLAY_SLOT = '6469888548';
+    const MULTIPLEX_SLOT = '2339071842';
+
+    // Article content container detect karein
+    const articleContainer =
+      document.querySelector('article .prose') ||
+      document.querySelector('.prose') ||
+      document.querySelector('article');
+
+    if (!articleContainer) return;
+
+    function createAdBox(slotId, format, label) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'ad-slot-wrapper not-prose my-8 rounded-lg border border-border bg-surface/40 p-4 text-center';
+      wrapper.setAttribute('aria-label', label);
+
+      const title = document.createElement('p');
+      title.className = 'mb-2 text-[11px] uppercase tracking-widest text-muted';
+      title.textContent = label;
+
+      const ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', AD_CLIENT);
+      ins.setAttribute('data-ad-slot', slotId);
+      ins.setAttribute('data-ad-format', format);
+      ins.setAttribute('data-full-width-responsive', 'true');
+
+      wrapper.appendChild(title);
+      wrapper.appendChild(ins);
+      return { wrapper, ins };
+    }
+
+    function pushAd() {
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (e) {
+        console.warn('AdSense push skipped:', e);
+      }
+    }
+
+    // Sirf top-level paragraphs filter karein
+    const paragraphs = Array.from(articleContainer.children).filter(
+      (el) => el.tagName === 'P' && el.textContent.trim().length > 80
+    );
+
+    const maxInlineAds = 3;
+    const step = 4; // har 4 long paragraphs ke baad
+    let inserted = 0;
+
+    for (let i = step - 1; i < paragraphs.length - 1 && inserted < maxInlineAds; i += step) {
+      const target = paragraphs[i];
+      const { wrapper } = createAdBox(DISPLAY_SLOT, 'auto', 'Advertisement');
+      target.insertAdjacentElement('afterend', wrapper);
+      pushAd();
+      inserted++;
+    }
+
+    // Article end mein 1 Multiplex ad unit
+    const endAd = createAdBox(MULTIPLEX_SLOT, 'autorelaxed', 'You might like');
+    articleContainer.appendChild(endAd.wrapper);
+    pushAd();
+  });
+</script>
   </body>
 </html>

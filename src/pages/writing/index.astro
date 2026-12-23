@@ -32,9 +32,19 @@ const published = (await getCollection('writing', ({ data }) => !data.draft)).so
           {published.map((entry, i) => (
             <>
               <ArticleCard entry={entry} />
-              {i === 2 && <AdSlot slotId="2339071842" />}
+              {i === 2 && (
+                <AdSlot slotId="6469888548" format="auto" label="Sponsored" />
+              )}
+              {i === 5 && (
+                <AdSlot slotId="2339071842" format="autorelaxed" label="You might like" />
+              )}
             </>
           ))}
+
+          {published.length > 0 && published.length <= 5 && (
+            <AdSlot slotId="2339071842" format="autorelaxed" label="Recommended" />
+          )}
+
           <p id="writing-empty-state" class="hidden text-muted py-10 text-center">
             No articles match these filters yet.
           </p>
